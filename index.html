@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiro</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #f3eefc;
+    background: radial-gradient(circle at 20% 20%, #4b2a8f 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, #1f6f8b 0%, transparent 45%),
+                #12091f;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2vh 4vw;
+  }
+  main { max-width: 900px; width: 100%; text-align: center; }
+  .ghost {
+    font-size: clamp(48px, 12vh, 96px);
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #b48cff);
+  }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  h1 {
+    font-size: clamp(40px, 10vh, 80px);
+    letter-spacing: 0.08em;
+    background: linear-gradient(90deg, #c9a7ff, #7ee8fa, #c9a7ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+  .tag { margin: 1vh 0 3vh; font-size: clamp(14px, 2.6vh, 20px); color: #cbbfe6; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .card {
+    padding: 16px; border-radius: 14px; text-align: left;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    transition: transform .2s, border-color .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #b48cff; }
+  .card h2 { font-size: 16px; margin-bottom: 6px; color: #e4d6ff; }
+  .card p { font-size: 13px; line-height: 1.4; color: #cbbfe6; }
+  footer { margin-top: 3vh; font-size: 13px; color: #9d90bd; }
+  footer a { color: #7ee8fa; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 600px), (max-height: 520px) { .card p { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="ghost" aria-hidden="true">👻</div>
+  <h1>Kiro</h1>
+  <p class="tag">The agentic AI IDE and assistant that takes you from prompt to production.</p>
+  <section class="cards">
+    <article class="card">
+      <h2>📝 Spec-driven development</h2>
+      <p>Turn a prompt into requirements, design and tasks before any code is written.</p>
+    </article>
+    <article class="card">
+      <h2>🤖 Autonomous agents</h2>
+      <p>Hand off work to agents that plan, code, test and commit while you focus elsewhere.</p>
+    </article>
+    <article class="card">
+      <h2>🪝 Agent hooks</h2>
+      <p>Automate chores by triggering agents on events like saving a file.</p>
+    </article>
+    <article class="card">
+      <h2>🧭 Steering files</h2>
+      <p>Teach Kiro your conventions so every change fits your project.</p>
+    </article>
+  </section>
+  <footer>Learn more at <a href="https://kiro.dev" target="_blank" rel="noopener">kiro.dev</a></footer>
+</main>
+</body>
+</html>
